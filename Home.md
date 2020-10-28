@@ -37,3 +37,24 @@ Fix
 singularity pull  --name aseetharam-gatk-latest.img shub://aseetharam/gatk:latest
 mv aseetharam-gatk-latest.img work/singularity/.
 ```
+
+**Slurm requires an account**
+
+Error on Atlas
+
+```
+Command output:
+  sbatch: error: You must specify an account!
+  sbatch: error: E.g.: #SBATCH -A <account> |OR| --account=<account>
+  sbatch: error: Batch job submission failed: Unspecified error
+```
+
+Fix: use the atlas profile `-profile atlas,singularity`
+
+```
+${NEXTFLOW} run main.nf \
+  --genome test-data/ref/b73_chr1_150000001-151000000.fasta \
+  --reads "test-data/fastq/*_{R1,R2}.fastq.gz" \
+  -profile atlas,singularity \
+  -resume
+```
