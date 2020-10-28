@@ -6,3 +6,34 @@ Welcome to the Maize_WGS_Build wiki!
 * [Bioinformatic Workbook: GATK Best Practices Workflow](https://bioinformaticsworkbook.org/dataAnalysis/VariantCalling/gatk-dnaseq-best-practices-workflow.html#gsc.tab=0)
 * [GATK Papers (for citation)](https://gatk.broadinstitute.org/hc/en-us/articles/360035530852-How-should-I-cite-GATK-in-my-own-publications-)
 * [Recent Papers using GATK on PubMed](https://pubmed.ncbi.nlm.nih.gov/?term=GATK+variant&sort=date)
+
+## Possible Errors and How to Fix Them
+
+**Singularity pull times out**
+
+Error Message on Atlas
+
+```
+[-        ] process > run_SortVCF                    -
+[-        ] process > calc_DPvalue                   -
+[-        ] process > gatk_VariantFiltration         -
+[-        ] process > keep_only_pass                 -
+Pulling Singularity image shub://aseetharam/gatk:latest [cache /project/isu_gif_vrsc/Jennifer/github/Maize_WGS_Build/work/singularity/aseetharam-gatk-latest.img]
+WARN: Singularity cache directory has not been defined -- Remote image will be stored in the path: /project/isu_gif_vrsc/Jennifer/github/Maize_WGS_Build/work/singularity -- Use env variable NXF_SINGULARITY_CACHEDIR to specify a different location
+Error executing process > 'prep_reads:paired_FastqToSAM (BioSample17)'
+
+Caused by:
+  Failed to pull singularity image
+  command: singularity pull  --name aseetharam-gatk-latest.img shub://aseetharam/gatk:latest > /dev/null
+  status : 255
+  message:
+    [31mFATAL:   While pulling shub image: failed to get manifest for: shub://aseetharam/gatk:latest: no response received from singularity hub
+```
+
+Fix
+
+
+```
+singularity pull  --name aseetharam-gatk-latest.img shub://aseetharam/gatk:latest
+mv aseetharam-gatk-latest.img work/singularity/.
+```
