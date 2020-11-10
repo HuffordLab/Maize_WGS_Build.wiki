@@ -58,3 +58,9 @@ ${NEXTFLOW} run main.nf \
   -profile atlas,singularity \
   -resume
 ```
+
+## To-Do List
+
+[] Add parameter to specify slurm account name
+[] Add download data options (sratoolkit etc...)
+[] Increase wall time for certain slurm processes
