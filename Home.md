@@ -61,6 +61,6 @@ ${NEXTFLOW} run main.nf \
 
 ## To-Do List
 
-[] Add parameter to specify slurm account name
-[] Add download data options (sratoolkit etc...)
-[] Increase wall time for certain slurm processes
+* Add parameter to specify slurm account name
+* Add download data options (sratoolkit etc...)
+* Increase wall time for certain slurm processes
