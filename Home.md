@@ -59,6 +59,13 @@ ${NEXTFLOW} run main.nf \
   -resume
 ```
 
+Fix Java TMPDIR runs out of space during IO. Fix requires setting environment variables, something like below:
+
+```
+export _JAVA_OPTIONS=-Djava.io.tmpdir=/ptmp/GIF/Username/
+export TMPDIR=“tmpdir” 
+```
+
 ## To-Do List
 
 * Add parameter to specify slurm account name
