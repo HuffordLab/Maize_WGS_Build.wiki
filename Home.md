@@ -7,6 +7,10 @@ Welcome to the Maize_WGS_Build wiki!
 * [GATK Papers (for citation)](https://gatk.broadinstitute.org/hc/en-us/articles/360035530852-How-should-I-cite-GATK-in-my-own-publications-)
 * [Recent Papers using GATK on PubMed](https://pubmed.ncbi.nlm.nih.gov/?term=GATK+variant&sort=date)
 
+GATK can indicate multiple types of pipelines (e.g. HaplotypeCaller for germline variants and Mutect2 for cell somatic variants). For more information, please visit https://gatk.broadinstitute.org/hc/en-us/articles/360035890491-Somatic-calling-is-NOT-simply-a-difference-between-two-callsets#:~:text=HaplotypeCaller%20is%20designed%20to%20call,for%20the%20other%20use%20case.
+
+This pipeline is a Nextflow version of the GATK HaplotypeCaller pipeline.
+
 ## Possible Errors and How to Fix Them
 
 **Singularity pull times out**
